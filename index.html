@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Принципы, ценности и идеи в Конституции РФ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the Constitution as the "user agreement of a country" — every speaker opens one tab of the app.
+   Paper + ink palette with restrained flag accents (blue / red), playful Unbounded headings, mono UI bits.
+   Fixed 1600x900 stage scaled to the screen; per-speaker timer in the title bar. */
+:root{--paper:#F4F1EA;--card:#FFFDF8;--ink:#15171C;--mute:#6B6F78;--line:#DDD7CA;--blue:#2343C9;--red:#D6362B;--green:#1E9A55;--yellow:#F2B705;
+ --head:'Unbounded',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:#0E0F12;overflow:hidden}
+body{font:22px/1.4 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));background:var(--paper);overflow:hidden;user-select:none;
+ background-image:radial-gradient(#00000010 1px,transparent 1px);background-size:22px 22px}
+/* title bar */
+.bar{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:18px;padding:0 28px;background:var(--ink);color:#fff;z-index:20;font:500 15px/1 var(--mono);letter-spacing:.02em}
+.dots{display:flex;gap:8px}.dots i{width:13px;height:13px;border-radius:50%;background:#FF5F57}.dots i:nth-child(2){background:#FEBC2E}.dots i:nth-child(3){background:#28C840}
+.app{color:#fff;opacity:.9}.app b{font-weight:700}
+.sp{flex:1}
+#who{color:#C9CCD3}#who b{color:#fff}
+.timer{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:#ffffff14;cursor:pointer}
+.timer .t{font-weight:700;font-size:17px;color:#fff}.timer .l{color:#9CA0A8}
+.timer.warn .t{color:var(--yellow)}.timer.over .t{color:#FF6B5E}.timer.over{background:#D6362B33}
+#tbar{position:absolute;left:0;top:64px;height:4px;background:var(--green);width:0;z-index:20;transition:width .25s linear,background .3s}
+#tbar.warn{background:var(--yellow)}#tbar.over{background:var(--red)}
+.foot{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:14px;padding:0 28px;z-index:20;font:500 14px/1 var(--mono);color:var(--mute)}
+.pips{display:flex;gap:8px}.pips button{width:34px;height:8px;border-radius:4px;border:0;background:#D3CDBF;cursor:pointer;padding:0}
+.pips button.on{background:var(--ink)}
+.foot .nav{display:flex;gap:8px}
+.foot .nav button{font:600 14px/1 var(--mono);height:36px;min-width:44px;padding:0 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer}
+.foot .nav button:hover{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* slides */
+.slide{position:absolute;left:0;right:0;top:68px;bottom:52px;padding:36px 64px 0;visibility:hidden}
+.slide.cur,.slide.out{visibility:visible}
+.slide.out{animation:out .45s cubic-bezier(.6,0,.8,.4) both;z-index:2}
+@keyframes out{to{opacity:0;transform:translateX(-60px) scale(.98)}}
+.slide.cur.back{--dir:-1}
+.r{opacity:0}
+.slide.cur .r{animation:rise .75s cubic-bezier(.2,.75,.2,1) var(--d,0ms) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.slide.cur .pop{animation:pop .6s cubic-bezier(.3,1.5,.5,1) var(--d,0ms) both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.big{position:absolute;right:40px;bottom:-40px;font:800 330px/1 var(--head);color:transparent;-webkit-text-stroke:2px #00000012;pointer-events:none}
+.kick{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+.kick::before{content:"";width:26px;height:3px;background:var(--red)}
+h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+h1{font-size:54px}
+h2{font-size:48px}
+h2 em,h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:23px;color:#3A3D45;margin-top:14px;max-width:760px}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.tag{display:inline-block;font:700 13px/1 var(--mono);letter-spacing:.04em;padding:6px 9px;border-radius:6px;background:#E9E4D8;color:var(--ink)}
+/* slide 1 */
+.s1{display:grid;grid-template-columns:1fr 600px;gap:56px}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.def{padding:20px 22px}
+.def b{display:block;font:700 19px/1.2 var(--head);margin-bottom:8px}
+.def p{font-size:18px;line-height:1.4;color:#33363D}
+.road{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center;font:600 15px/1 var(--mono)}
+.road span{padding:10px 13px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card)}
+.road i{font-style:normal;color:var(--mute)}
+.tos{position:relative;height:640px;display:flex;flex-direction:column;overflow:hidden}
+.tos .th{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1.5px solid var(--ink);font:700 16px/1 var(--mono)}
+.tos .th .x{margin-left:auto;color:var(--mute)}
+.tos .doc{position:relative;flex:1;overflow:hidden;padding:22px 24px}
+.tos .scroll{animation:scrl 9s linear infinite}
+@keyframes scrl{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.tos .doc h4{font:800 18px/1.2 var(--head);margin:4px 0 12px}
+.ln{height:10px;border-radius:5px;background:#E4DED1;margin:9px 0}
+.tos .doc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--card))}
+.tos .ft{padding:18px 20px;border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:14px}
+.chk{display:flex;align-items:center;gap:14px;font:600 19px/1.2 var(--sans)}
+.box{width:30px;height:30px;border:2px solid var(--ink);border-radius:7px;display:grid;place-items:center;background:#fff;flex:none}
+.box svg{width:20px;height:20px;stroke:var(--green);stroke-width:4;fill:none;stroke-dasharray:30;stroke-dashoffset:30}
+.slide.cur .box svg{animation:tick .35s ease-out 2.6s forwards}
+@keyframes tick{to{stroke-dashoffset:0}}
+.accept{align-self:flex-start;font:700 16px/1 var(--head);padding:14px 20px;border-radius:12px;background:#C9C4B8;color:#fff;border:0}
+.slide.cur .accept{animation:acc .3s 2.8s forwards}
+@keyframes acc{to{background:var(--blue)}}
+.small{font:500 14px/1.35 var(--mono);color:var(--mute)}
+.cursor{position:absolute;width:30px;height:30px;left:470px;top:300px;z-index:3}
+.slide.cur .cursor{animation:cur 2.6s cubic-bezier(.5,0,.2,1) .6s both}
+@keyframes cur{0%{transform:translate(0,0);opacity:0}15%{opacity:1}80%{transform:translate(-438px,212px)}88%{transform:translate(-438px,212px) scale(.85)}100%{transform:translate(-438px,212px);opacity:1}}
+/* slide 2 */
+.s2 .graph{position:absolute;left:0;right:0;top:0;bottom:0}
+.s2 svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.s2 .lines path{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 7;fill:none;opacity:.55}
+.core{position:absolute;width:250px;height:250px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-content:center;text-align:center;padding:26px;border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.core b{font:800 24px/1.15 var(--head)}
+.core small{display:block;font:600 14px/1.3 var(--mono);opacity:.85;margin-top:8px}
+.slide.cur .core{animation:pop .7s cubic-bezier(.3,1.5,.5,1) .3s both,pulse 3s ease-in-out 1.2s infinite}
+@keyframes pulse{50%{box-shadow:6px 6px 0 var(--ink),0 0 0 18px #2343C91a}}
+.node{position:absolute;width:312px;padding:14px 16px;transform:translate(-50%,-50%)}
+.node b{display:grid;grid-template-columns:1fr auto;gap:8px;font:700 17px/1.2 var(--head)}
+.node b span{font:700 13px/1 var(--mono);color:var(--red);white-space:nowrap;padding-top:2px}
+.node p{font-size:15.5px;line-height:1.35;color:#3A3D45;margin-top:6px}
+.slide.cur .node{animation:npop .55s cubic-bezier(.3,1.4,.5,1) var(--d) both}
+@keyframes npop{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%)}}
+.s2 .hd{position:relative;z-index:2;width:520px}
+.s2 .hint{position:absolute;right:64px;top:40px;width:330px;text-align:right;z-index:2}
+/* slide 3 */
+.s3 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:36px}
+.rev{padding:24px 26px;display:flex;flex-direction:column;gap:10px;min-height:268px}
+.stars{color:var(--yellow);font-size:22px;letter-spacing:3px;-webkit-text-stroke:1px #B58600}
+.rev h3{font:800 22px/1.15 var(--head)}
+.rev p{font-size:17.5px;line-height:1.4;color:#33363D;flex:1}
+.who{display:flex;align-items:center;gap:10px;font:600 14px/1.2 var(--mono);color:var(--mute)}
+.ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px/1 var(--head);flex:none}
+.rev.sum{background:var(--ink);color:#fff;justify-content:center}
+.rev.sum h3{font-size:26px}
+.rev.sum p{color:#D5D8DE;flex:0}
+.rev.sum .badge{font:700 14px/1 var(--mono);color:var(--yellow);letter-spacing:.06em}
+/* slide 4 */
+.s4 .top{display:flex;justify-content:space-between;align-items:flex-end}
+.issues{margin-top:26px;overflow:hidden}
+.ih{display:flex;align-items:center;gap:22px;padding:14px 22px;border-bottom:1.5px solid var(--ink);font:700 15px/1 var(--mono);background:#ECE7DB;border-radius:16px 16px 0 0}
+.ih .o{color:var(--green)}.ih .c{color:var(--mute)}
+.iss{display:grid;grid-template-columns:34px 1fr auto;gap:16px;align-items:start;padding:17px 22px;border-bottom:1px solid var(--line)}
+.iss:last-child{border-bottom:0}
+.iss .ic{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--green);display:grid;place-items:center;margin-top:2px}
+.iss .ic::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.iss h3{font:700 20px/1.2 var(--head)}
+.iss h3 small{font:600 15px/1 var(--mono);color:var(--mute);margin-left:8px}
+.iss p{font-size:16.5px;line-height:1.35;color:#3A3D45;margin-top:4px}
+.labels{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:330px}
+.lb{font:700 12.5px/1 var(--mono);padding:6px 9px;border-radius:999px;border:1.5px solid}
+.lb.r{color:#B3261E;border-color:#E8A29C;background:#FCE9E7}.lb.y{color:#8A6400;border-color:#EDCF7E;background:#FFF4D2}.lb.b{color:#1B36A8;border-color:#A9B6EE;background:#E9EDFD}
+.verdict{margin-top:18px;display:flex;align-items:center;gap:14px;font:600 19px/1.35 var(--sans)}
+.verdict b{font-family:var(--head);font-weight:800}
+/* slide 5 */
+.s5{display:grid;grid-template-columns:470px 1fr;gap:56px;height:calc(100% - 24px);align-items:center}
+.quote{margin-top:30px;padding:24px 26px;background:var(--yellow)}
+.quote b{display:block;font:800 30px/1.15 var(--head)}
+.quote p{font-size:18px;margin-top:10px;color:#2A2A20}
+.ver{display:flex;align-items:center;gap:12px;margin-top:26px;font:600 15px/1 var(--mono);color:var(--mute)}
+.ver code{font:700 15px/1 var(--mono);padding:8px 10px;border-radius:8px;background:var(--ink);color:#7CF0A8}
+.log{padding:8px 0}
+.lg{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;padding:22px 26px;border-bottom:1px solid var(--line)}
+.lg:last-child{border-bottom:0}
+.plus{width:36px;height:36px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font:800 24px/1 var(--head)}
+.lg h3{font:700 22px/1.2 var(--head)}
+.lg p{font-size:18px;line-height:1.35;color:#3A3D45;margin-top:4px}
+.fx{font:700 13px/1 var(--mono);color:#5A3FB8;background:#EEE9FF;border:1.5px solid #C9BCF5;padding:7px 9px;border-radius:999px;white-space:nowrap;margin-top:3px}
+.slide.cur .lg .fx{animation:pop .5s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + 350ms) both}
+/* slide 6 */
+.s6{display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:center;height:calc(100% - 24px)}
+.s6 h2{font-size:56px;line-height:1.08}
+.s6 h2 .st{position:relative;white-space:nowrap}
+.s6 h2 .st::after{content:"";position:absolute;left:-4px;right:-4px;bottom:4px;height:16px;background:var(--yellow);z-index:-1;transform-origin:left;transform:scaleX(0)}
+.slide.cur .s6 h2 .st::after{animation:hl .6s cubic-bezier(.6,0,.2,1) 1s forwards}
+@keyframes hl{to{transform:scaleX(1)}}
+.build{padding:0;overflow:hidden}
+.build .bh{padding:16px 22px;background:var(--ink);color:#fff;font:700 15px/1 var(--mono);display:flex;justify-content:space-between;border-radius:16px 16px 0 0}
+.build .bh span{color:#7CF0A8}
+.st-row{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:22px 24px;border-bottom:1px solid var(--line)}
+.st-row:last-child{border-bottom:0}
+.st-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 18px/1 var(--head)}
+.st-row h3{font:700 19px/1.2 var(--head)}
+.st-row p{font-size:16px;line-height:1.35;color:#3A3D45;margin-top:4px}
+.thanks{margin-top:34px;display:flex;align-items:center;gap:22px}
+.thanks .t1{font:800 40px/1.05 var(--head)}
+.thanks .t2{font:600 20px/1.3 var(--sans);color:var(--mute);margin-top:6px}
+.stamp{flex:none;width:150px;height:150px;border-radius:50%;border:4px solid var(--green);color:var(--green);display:grid;place-content:center;text-align:center;font:800 13px/1.2 var(--head);transform:rotate(-12deg);letter-spacing:.02em}
+.slide.cur .stamp{animation:stamp .5s cubic-bezier(.3,1.4,.5,1) 2.2s both}
+@keyframes stamp{from{opacity:0;transform:rotate(-30deg) scale(2.4)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
+#rot{position:fixed;inset:auto 12px 12px;z-index:50;background:#15171C;color:#fff;font:500 14px/1.4 var(--mono);padding:10px 14px;border-radius:10px;display:none}
+@media (orientation:portrait) and (max-width:700px){#rot{display:block}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="bar">
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <span class="app"><b>Конституция_РФ</b>.app</span>
+  <span class="sp"></span>
+  <span id="who"></span>
+  <span class="sp"></span>
+  <button class="timer" id="timer" title="Таймер спикера — нажмите, чтобы сбросить" style="border:0;font:inherit"><span>⏱</span><span class="t" id="tt">00:00</span><span class="l" id="tl">/ 01:00</span></button>
+ </div>
+ <div id="tbar"></div>
+
+ <!-- 1 -->
+ <section class="slide" data-sp="1" data-name="Вступление" data-lim="60">
+  <div class="s1">
+   <div>
+    <div class="kick r" style="--d:100ms">Групповая работа · дискуссионная тема 1</div>
+    <h1 class="r" style="--d:200ms">Принципы, ценности и&nbsp;идеи в&nbsp;<em>Конституции&nbsp;РФ</em></h1>
+    <p class="lead r" style="--d:350ms">Конституция — не просто набор статей, а&nbsp;фундамент правовой системы и&nbsp;социальный договор: общество фиксирует в&nbsp;ней главные ценности и&nbsp;правила совместной жизни.</p>
+    <div class="defs">
+     <div class="card def r" style="--d:550ms"><b>Принципы права</b><p>Базовые начала всей правовой системы: верховенство права, гарантия прав человека.</p></div>
+     <div class="card def r" style="--d:700ms"><b>Конституционные ценности</b><p>Высшие ориентиры государства: человек, права и&nbsp;свободы, достоинство, суверенитет, единство страны.</p></div>
+    </div>
+    <div class="road r" style="--d:900ms"><span>теория</span><i>→</i><span>«за»</span><i>→</i><span>«против»</span><i>→</i><span>дополнения</span><i>→</i><span>позиция группы</span></div>
+   </div>
+   <div class="card tos r" style="--d:300ms">
+    <div class="th">📄 Пользовательское соглашение страны <span class="x">✕</span></div>
+    <div class="doc"><div class="scroll">
+     <h4>Глава 1. Основы конституционного строя</h4><div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:60%"></div>
+     <h4>Глава 2. Права и свободы человека</h4><div class="ln" style="width:95%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:50%"></div>
+     <h4>…и ещё 135 статей</h4><div class="ln" style="width:83%"></div><div class="ln" style="width:91%"></div><div class="ln" style="width:66%"></div>
+     <h4>Глава 1. Основы конституционного строя</h4><div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:60%"></div>
+     <h4>Глава 2. Права и свободы человека</h4><div class="ln" style="width:95%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:50%"></div>
+     <h4>…и ещё 135 статей</h4><div class="ln" style="width:83%"></div><div class="ln" style="width:91%"></div><div class="ln" style="width:66%"></div>
+    </div></div>
+    <div class="ft">
+     <div class="chk"><span class="box"><svg viewBox="0 0 20 20"><path d="M3 10.5l4.5 4.5L17 5"/></svg></span>Я прочитал(а) и разобрал(а) принципы</div>
+     <span class="accept">Принять и продолжить</span>
+     <span class="small">* обычно эту галочку ставят не читая. Мы — правда прочитали.</span>
+    </div>
+    <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 10-7 1.5L8.5 21z" fill="#15171C" stroke="#fff" stroke-width="1.5"/></svg>
+   </div>
+  </div>
+  <div class="big" aria-hidden="true">01</div>
+ </section>
+
+ <!-- 2 -->
+ <section class="slide s2" data-sp="2" data-name="Система принципов" data-lim="75" aria-hidden="true">
+  <div class="hd">
+   <div class="kick r" style="--d:100ms">Теория · главы 1–2</div>
+   <h2 class="r" style="--d:200ms">Архитектура <em>системы</em></h2>
+  </div>
+  <p class="hint small r" style="--d:400ms">Всё подключено к&nbsp;ядру: ценность человека — в&nbsp;основе, остальные принципы реализуют её на&nbsp;практике.</p>
+  <div class="graph" id="graph">
+   <svg class="lines" id="lines"></svg>
+   <div class="core" id="core"><b>Человек, его права и&nbsp;свободы</b><small>высшая ценность · ст.&nbsp;2</small></div>
+  </div>
+  <div class="big" aria-hidden="true">02</div>
+ </section>
+
+ <!-- 3 -->
+ <section class="slide s3" data-sp="3" data-name="Аргументы «за»" data-lim="70" aria-hidden="true">
+  <div class="top">
+   <div>
+    <div class="kick r" style="--d:100ms">Дискуссия · аргументы «за»</div>
+    <h2 class="r" style="--d:200ms">Отзывы <em>пользователей</em></h2>
+   </div>
+   <p class="small r" style="--d:350ms;max-width:420px;text-align:right">Почему закреплённые формулировки — сильная сторона документа</p>
+  </div>
+  <div class="revs">
+   <div class="card rev r" style="--d:400ms"><div class="stars">★★★★★</div><h3>Человек — во главе угла</h3><p>Статья 2 — не просто декларация, а&nbsp;ориентир для всех органов власти и&nbsp;судов. Гуманистический характер государства.</p><div class="who"><span class="ava" style="background:var(--blue)">Ч</span>Человек, высшая ценность</div></div>
+   <div class="card rev r" style="--d:520ms"><div class="stars">★★★★★</div><h3>Коротко и&nbsp;ёмко</h3><p>«Высшая ценность», «социальное государство», «разделение властей» — формулы лаконичны и&nbsp;позволяют толковать их в&nbsp;динамике.</p><div class="who"><span class="ava" style="background:var(--red)">Л</span>Любитель коротких формулировок</div></div>
+   <div class="card rev r" style="--d:640ms"><div class="stars">★★★★★</div><h3>Без единой идеологии</h3><p>Идеологическое многообразие защищает плюрализм: никто не навязывает одну точку зрения «сверху».</p><div class="who"><span class="ava" style="background:var(--green)">П</span>Плюралист со стажем</div></div>
+   <div class="card rev r" style="--d:760ms"><div class="stars">★★★★★</div><h3>Свобода + ответственность</h3><p>Закреплены не только права, но и&nbsp;обязанности — и&nbsp;ограничения там, где это защищает безопасность и&nbsp;права других.</p><div class="who"><span class="ava" style="background:#7A4BD1">Б</span>Сторонник баланса</div></div>
+   <div class="card rev r" style="--d:880ms"><div class="stars">★★★★★</div><h3>Гибкость</h3><p>Общие принципы оставляют место для деталей в&nbsp;отраслевых законах: трудовом, семейном, избирательном.</p><div class="who"><span class="ava" style="background:#C77700">З</span>Трудовой, семейный и&nbsp;др. законы</div></div>
+   <div class="card rev sum r" style="--d:1000ms"><span class="badge">ИТОГ ОТЗЫВОВ</span><h3>Опора на&nbsp;общечеловеческие ценности</h3><p>Поэтому с&nbsp;Конституцией в&nbsp;целом согласны люди самых разных взглядов.</p></div>
+  </div>
+  <div class="big" aria-hidden="true">03</div>
+ </section>
+
+ <!-- 4 -->
+ <section class="slide s4" data-sp="4" data-name="Аргументы «против»" data-lim="80" aria-hidden="true">
+  <div class="top">
+   <div>
+    <div class="kick r" style="--d:100ms">Дискуссия · аргументы «против»</div>
+    <h2 class="r" style="--d:200ms">Открытые <em>вопросы</em></h2>
+   </div>
+   <p class="small r" style="--d:350ms;max-width:440px;text-align:right">Смотрим критически: обоснованные претензии и&nbsp;спорные места</p>
+  </div>
+  <div class="card issues r" style="--d:350ms">
+   <div class="ih"><span class="o">◉ 5 открыто</span><span class="c">✓ 0 закрыто</span><span class="sp"></span><span class="c">сортировка: по важности</span></div>
+   <div class="iss r" style="--d:500ms"><span class="ic"></span><div><h3>Декларация ≠ реальность <small>#1</small></h3><p>Многие принципы — это цели; их воплощение зависит от исполнения законов. Социальное государство требует ресурсов.</p></div><div class="labels"><span class="lb r">реализация</span><span class="lb y">нужны ресурсы</span></div></div>
+   <div class="iss r" style="--d:620ms"><span class="ic"></span><div><h3>Нет механизма баланса <small>#2</small></h3><p>Человек — высшая ценность, но как балансировать его права с&nbsp;интересами государства и&nbsp;большинства, в&nbsp;тексте прямо не прописано.</p></div><div class="labels"><span class="lb b">иерархия ценностей</span></div></div>
+   <div class="iss r" style="--d:740ms"><span class="ic"></span><div><h3>Размытые формулировки поправок <small>#3</small></h3><p>Часть экспертов считает отдельные новые нормы декларативными — это почва для разных толкований.</p></div><div class="labels"><span class="lb y">толкование</span></div></div>
+   <div class="iss r" style="--d:860ms"><span class="ic"></span><div><h3>Границы идеологического многообразия <small>#4</small></h3><p>Перечень ограничений можно трактовать как встроенное предпочтение одних взглядов другим.</p></div><div class="labels"><span class="lb b">дискуссионно</span></div></div>
+   <div class="iss r" style="--d:980ms"><span class="ic"></span><div><h3>Высшая ценность без механизмов <small>#5</small></h3><p>Чтобы ценность человека не осталась словом, нужны судебная защита, доступность правосудия, эффективный контроль.</p></div><div class="labels"><span class="lb r">защита прав</span><span class="lb b">суды</span></div></div>
+  </div>
+  <div class="verdict r" style="--d:1150ms"><span class="tag">ИТОГ</span><span><b>Формулировки в&nbsp;основном ясны и&nbsp;ценны</b> — внимания требуют практическая реализация и&nbsp;отдельные новые положения.</span></div>
+  <div class="big" aria-hidden="true">04</div>
+ </section>
+
+ <!-- 5 -->
+ <section class="slide" data-sp="5" data-name="Дополнения" data-lim="70" aria-hidden="true">
+  <div class="s5">
+   <div>
+    <div class="kick r" style="--d:100ms">Дискуссия · предложения</div>
+    <h2 class="r" style="--d:200ms">Патч-<em>ноты</em></h2>
+    <p class="lead r" style="--d:320ms">На основе «за» и&nbsp;«против» — что можно дополнить или уточнить.</p>
+    <div class="card quote r" style="--d:480ms"><b>Не переписать, а&nbsp;дописать инструкцию</b><p>Цель — чтобы нормы о&nbsp;ценностях работали в&nbsp;жизни, а&nbsp;не&nbsp;оставались на&nbsp;бумаге.</p></div>
+    <div class="ver r" style="--d:650ms">обновление:<code>v.«работает в жизни»</code></div>
+   </div>
+   <div class="card log r" style="--d:300ms">
+    <div class="lg r" style="--d:450ms"><span class="plus">+</span><div><h3>Механизм защиты высшей ценности</h3><p>Закрепить приоритеты при столкновении прав и&nbsp;интересов, усилить судебную защиту.</p></div><span class="fx" style="--d:450ms">закрывает #2 #5</span></div>
+    <div class="lg r" style="--d:600ms"><span class="plus">+</span><div><h3>Конкретика «социального государства»</h3><p>Понятные минимальные гарантии: здравоохранение, образование, поддержка уязвимых групп.</p></div><span class="fx" style="--d:600ms">закрывает #1</span></div>
+    <div class="lg r" style="--d:750ms"><span class="plus">+</span><div><h3>Критерии ограничения прав</h3><p>Чёткие условия: соразмерность, необходимость, временность.</p></div><span class="fx" style="--d:750ms">закрывает #4</span></div>
+    <div class="lg r" style="--d:900ms"><span class="plus">+</span><div><h3>Контроль соответствия законов</h3><p>Противоречия реальных актов заявленным ценностям — выявлять быстрее.</p></div><span class="fx" style="--d:900ms">закрывает #3</span></div>
+    <div class="lg r" style="--d:1050ms"><span class="plus">+</span><div><h3>Правовая культура</h3><p>Конституция в&nbsp;школах и&nbsp;понятные разъяснения — чтобы граждане знали свои ценности и&nbsp;умели их защищать.</p></div><span class="fx" style="--d:1050ms">закрывает «никто не читал»</span></div>
+   </div>
+  </div>
+  <div class="big" aria-hidden="true">05</div>
+ </section>
+
+ <!-- 6 -->
+ <section class="slide" data-sp="6" data-name="Позиция группы" data-lim="45" aria-hidden="true">
+  <div class="s6">
+   <div>
+    <div class="kick r" style="--d:100ms">Вывод · позиция группы</div>
+    <h2 class="r" style="--d:200ms">Принципы — <span class="st">верны.</span><br>Риск — в&nbsp;разрыве между словом и&nbsp;делом.</h2>
+    <p class="lead r" style="--d:450ms">Опора на&nbsp;человека, его права и&nbsp;свободы, демократия, федерализм, социальный и&nbsp;светский характер государства — сильная основа, адекватная современному пониманию правового государства.</p>
+    <div class="thanks r" style="--d:900ms">
+     <div><div class="t1">Спасибо за&nbsp;внимание!</div><div class="t2">Готовы ответить на&nbsp;ваши вопросы.</div></div>
+     <div class="stamp">ПРОЧИТАНО<br>И&nbsp;ПРИНЯТО</div>
+    </div>
+   </div>
+   <div class="card build r" style="--d:400ms">
+    <div class="bh">Проверка формулировок <span>✓ build passed</span></div>
+    <div class="st-row r" style="--d:600ms"><span class="st-ic" style="background:var(--green)">✓</span><div><h3>С формулировками согласны</h3><p>Особенно с приоритетом ценности человека и&nbsp;идеологическим многообразием.</p></div></div>
+    <div class="st-row r" style="--d:800ms"><span class="st-ic" style="background:var(--yellow);color:var(--ink)">!</span><div><h3>Главный риск — реализация</h3><p>Разрыв между заявленной ценностью, её исполнением и&nbsp;толкованием.</p></div></div>
+    <div class="st-row r" style="--d:1000ms"><span class="st-ic" style="background:var(--blue)">→</span><div><h3>Решение — усилить механизмы</h3><p>Критерии ограничения прав, конкретные социальные гарантии, контроль за&nbsp;соответствием законов.</p></div></div>
+    <div class="st-row r" style="--d:1200ms"><span class="st-ic" style="background:var(--ink)">★</span><div><h3>Сила Конституции раскрывается,</h3><p>когда высшая ценность человека получает судебное и&nbsp;социальное наполнение.</p></div></div>
+   </div>
+  </div>
+  <div class="big" aria-hidden="true">06</div>
+ </section>
+
+ <div class="foot">
+  <span id="pg">1 / 6</span>
+  <div class="pips" id="pips"></div>
+  <span class="sp"></span>
+  <span id="total">всего 00:00 / 06:40</span>
+  <span class="sp"></span>
+  <span>→ пробел — далее · ← назад · F — экран · T — сброс таймера</span>
+  <div class="nav"><button id="bPrev" aria-label="Назад">←</button><button id="bNext" aria-label="Далее">→</button></div>
+ </div>
+</div>
+<div id="rot">Поверните телефон горизонтально — так удобнее смотреть.</div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+{
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.slide')],N=S.length,stage=$('#stage');
+/* ---- slide 2 graph ---- */
+const NODES=[
+ ['Демократия и республика','','Источник власти — народ: напрямую (референдум, выборы) и через органы власти.'],
+ ['Разделение властей','ст. 10','Законодательная, исполнительная и судебная ветви самостоятельны.'],
+ ['Социальное государство','ст. 7','Условия достойной жизни: труд, жильё, здоровье, семья и материнство.'],
+ ['Светское государство','ст. 14','Церковь отделена от государства, все религии равны перед законом.'],
+ ['Идеологическое многообразие','ст. 13','Никакая идеология не устанавливается как государственная.'],
+ ['Верховенство Конституции','ст. 15','Высшая юридическая сила основного закона.'],
+ ['Федерализм и единство','','Единое правовое пространство + право регионов на своё устройство.']];
+(function(){const g=$('#graph'),svg=$('#lines'),core=$('#core');
+ const W=1600-128,cx=W/2,cy=470,rx=540,ry=262;
+ core.style.left=(cx-125)+'px';core.style.top=(cy-125)+'px';
+ let paths='';
+ NODES.forEach((n,i)=>{const a=(-90+i*360/NODES.length)*Math.PI/180,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+  const el=document.createElement('div');el.className='card node';el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--d',(600+i*130)+'ms');
+  el.innerHTML=`<b>${n[0]}${n[1]?`<span>${n[1]}</span>`:''}</b><p>${n[2]}</p>`;g.appendChild(el);
+  paths+=`<path d="M${cx} ${cy} L${x.toFixed(0)} ${y.toFixed(0)}"/>`});
+ svg.innerHTML=paths})();
+/* ---- navigation ---- */
+let cur=-1,t0=performance.now(),tTotal0=null;
+const pips=$('#pips');S.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Слайд '+(i+1));b.onclick=e=>{e.stopPropagation();go(i)};pips.appendChild(b)});
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function go(n){if(n<0||n>=N||n===cur)return;const old=S[cur];
+ if(old){old.classList.remove('cur');old.classList.add('out');old.setAttribute('aria-hidden','true');setTimeout(()=>old.classList.remove('out'),460)}
+ const s=S[n];void s.offsetWidth;s.classList.add('cur');s.removeAttribute('aria-hidden');cur=n;
+ $('#who').innerHTML=`Спикер <b>${s.dataset.sp} / ${N}</b> · ${s.dataset.name}`;$('#tl').textContent='/ '+fmt(+s.dataset.lim);
+ $('#pg').textContent=(n+1)+' / '+N;[...pips.children].forEach((b,i)=>b.classList.toggle('on',i===n));
+ $('#live').textContent='Спикер '+s.dataset.sp+'. '+s.dataset.name;if(tTotal0===null&&n>0)tTotal0=t0;t0=performance.now();
+ try{history.replaceState(null,'','#'+(n+1))}catch(e){}}
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+$('#bNext').onclick=e=>{e.stopPropagation();next()};$('#bPrev').onclick=e=>{e.stopPropagation();prev()};
+$('#timer').onclick=e=>{e.stopPropagation();t0=performance.now()};
+let fsTried=false;const autoFs=()=>{if(fsTried)return;fsTried=true;try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+stage.addEventListener('click',e=>{autoFs();if(e.target.closest('button'))return;next()});
+addEventListener('keydown',e=>{const k=e.key;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){if(e.target.closest('button')&&(k==' '||k=='Enter'))return;e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k=='Home')go(0);else if(k=='End')go(N-1);
+ else if(/^[fFаА]$/.test(k)){fsTried=true;fs()}else if(/^[tTеЕ]$/.test(k))t0=performance.now()});
+let tx=null;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?next():prev();tx=null},{passive:true});
+/* ---- timers ---- */
+setInterval(()=>{if(cur<0)return;const el=(performance.now()-t0)/1000,lim=+S[cur].dataset.lim,f=el/lim;
+ $('#tt').textContent=fmt(el);const st=f>1?'over':f>.8?'warn':'';$('#timer').className='timer '+st;const b=$('#tbar');b.className=st;b.style.width=Math.min(100,f*100)+'%';
+ $('#total').textContent='всего '+fmt(tTotal0===null?el:(performance.now()-tTotal0)/1000)+' / 06:40'},250);
+const fit=()=>stage.style.setProperty('--k',Math.min(innerWidth/1600,innerHeight/900));addEventListener('resize',fit);fit();
+const m=location.hash.match(/^#(\d)$/);go(m?Math.min(N,Math.max(1,+m[1]))-1:0);
+}
+</script>
+</body>
+</html>
